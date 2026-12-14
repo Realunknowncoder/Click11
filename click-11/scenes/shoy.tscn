@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://deeuo3f0idrt8"]
+
+[ext_resource type="Script" uid="uid://iiiccfleamlg" path="res://scripts/shot.gd" id="1_7vbi6"]
+[ext_resource type="Texture2D" uid="uid://d1v8gx8o4i4qo" path="res://sprites/colored-transparent.png" id="2_qv34u"]
+[ext_resource type="AudioStream" uid="uid://c34uihimb5tka" path="res://sprites/click1.wav" id="3_qv34u"]
+[ext_resource type="FontFile" uid="uid://dqj4s07k6yoea" path="res://sprites/PixelifySans-VariableFont_wght.ttf" id="4_k44t4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 8.0
+
+[node name="Area2D" type="Area2D" unique_id=1651330321]
+scale = Vector2(5, 5)
+script = ExtResource("1_7vbi6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=25253040]
+position = Vector2(1, 0)
+texture = ExtResource("2_qv34u")
+region_enabled = true
+region_rect = Rect2(375, 238, 17, 17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=651361698]
+shape = SubResource("CircleShape2D_4kxuq")
+
+[node name="Click1" type="AudioStreamPlayer" parent="." unique_id=354471331]
+stream = ExtResource("3_qv34u")
+
+[node name="float-label" type="Label" parent="." unique_id=2065486291]
+visible = false
+offset_left = -1.3999999
+offset_top = -2.9999998
+offset_right = 14.6
+offset_bottom = 10.0
+theme_override_fonts/font = ExtResource("4_k44t4")
+theme_override_font_sizes/font_size = 10
+text = "+$1"
+
+[node name="BurstParticles" type="CPUParticles2D" parent="." unique_id=41881926]
+emitting = false
+amount = 20
+one_shot = true
+explosiveness = 1.0
+
+[node name="despawn-timer" type="Timer" parent="." unique_id=570916895]
+wait_time = 4.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="despawn-timer" to="." method="_on_despawntimer_timeout"]
