@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c5ftt1x2hg7qn"]
+
+[ext_resource type="Script" uid="uid://da5uqg7p7pmqh" path="res://scripts/robot.gd" id="1_jahtl"]
+[ext_resource type="Texture2D" uid="uid://d1v8gx8o4i4qo" path="res://sprites/colored-transparent.png" id="2_c7d8m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(14, 14)
+
+[node name="Node2D" type="Node2D" unique_id=1519596344]
+scale = Vector2(3, 3)
+script = ExtResource("1_jahtl")
+max_detect_range = 200.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1365474010]
+texture = ExtResource("2_c7d8m")
+region_enabled = true
+region_rect = Rect2(800, 17, 17, 17)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1382340508]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1752349037]
+position = Vector2(-1.6666667, -0.6666666)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

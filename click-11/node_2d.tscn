@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://363qs3f104dv"]
+
+[ext_resource type="Script" uid="uid://bskog8xdoix8j" path="res://scripts/node_2d.gd" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://d1v8gx8o4i4qo" path="res://sprites/colored-transparent.png" id="2_epypp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 8.062258
+
+[node name="Node2D" type="StaticBody2D" unique_id=1314916581]
+script = ExtResource("1_0e48y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=294511161]
+texture = ExtResource("2_epypp")
+region_enabled = true
+region_rect = Rect2(477, 204, 17, 17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1857265573]
+shape = SubResource("CircleShape2D_4kxuq")
